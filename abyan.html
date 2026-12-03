@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abyan Farma — Student, future industrial engineer, and lifelong learner from Balikpapan, Indonesia.">
+  <meta name="theme-color" content="#080d18">
+  <title>Abyan Farma — Personal Portfolio</title>
+
+  <!-- Google Fonts: Inter for a clean, modern look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =========================
+       1. GLOBAL SETTINGS
+    ========================== */
+    :root {
+      --bg: #080d18;
+      --bg-soft: #0d1524;
+      --panel: rgba(17, 28, 46, .72);
+      --panel-solid: #111c2e;
+      --line: rgba(148, 174, 211, .14);
+      --text: #f3f6fc;
+      --muted: #9baac0;
+      --blue: #6ea8ff;
+      --blue-strong: #4388f5;
+      --cyan: #72d6e8;
+      --max-width: 1120px;
+      --radius: 20px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(45, 102, 190, .16), transparent 34%),
+        radial-gradient(ellipse at 90% 35%, rgba(38, 130, 160, .09), transparent 30%),
+        var(--bg);
+      font-family: "Inter", sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      z-index: -1;
+      background-image: linear-gradient(rgba(150,180,220,.08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(150,180,220,.08) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max-width), calc(100% - 48px)); margin: 0 auto; }
+    .section { padding: 108px 0; }
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--blue); font-size: .76rem; font-weight: 800;
+      letter-spacing: .17em; text-transform: uppercase;
+    }
+    .section-kicker::before { content: ""; width: 24px; height: 1px; background: var(--blue); }
+    .section-heading {
+      max-width: 700px; margin: 13px 0 14px;
+      font: 700 clamp(2rem, 4vw, 3.15rem)/1.13 "Space Grotesk", sans-serif;
+      letter-spacing: -.045em;
+    }
+    .section-intro { max-width: 620px; margin: 0; color: var(--muted); }
+    .accent { color: var(--blue); }
+    .muted { color: var(--muted); }
+    .gradient-text {
+      background: linear-gradient(100deg, #f5f8ff 10%, #83b6ff 58%, #77d7e7 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* =========================
+       2. NAVIGATION
+    ========================== */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      border-bottom: 1px solid transparent;
+      transition: background .3s, border-color .3s, box-shadow .3s;
+    }
+    .site-header.scrolled {
+      background: rgba(8, 13, 24, .84);
+      backdrop-filter: blur(18px);
+      border-color: var(--line);
+      box-shadow: 0 10px 35px rgba(0,0,0,.15);
+    }
+    .nav {
+      min-height: 78px; display: flex; align-items: center;
+      justify-content: space-between; gap: 28px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      font: 700 1.05rem "Space Grotesk", sans-serif; letter-spacing: -.03em;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border: 1px solid rgba(110,168,255,.45); border-radius: 11px;
+      color: var(--blue); background: rgba(67,136,245,.1);
+      font-size: .9rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a {
+      color: #b9c5d7; font-size: .83rem; font-weight: 600;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+    .nav-cta {
+      padding: 10px 17px; border: 1px solid rgba(110,168,255,.45);
+      border-radius: 999px; color: var(--text) !important;
+      background: rgba(67,136,245,.1);
+    }
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; place-items: center;
+      color: var(--text); border: 1px solid var(--line);
+      border-radius: 12px; background: var(--panel);
+      cursor: pointer;
+    }
+
+    /* =========================
+       3. HERO
+    ========================== */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 140px 0 90px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 70px; align-items: center; }
+    .availability {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 13px; margin-bottom: 25px;
+      border: 1px solid var(--line); border-radius: 999px;
+      color: #c3d0e2; background: rgba(17,28,46,.58);
+      font-size: .76rem; font-weight: 600;
+    }
+    .availability-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #62d6a5; box-shadow: 0 0 12px rgba(98,214,165,.8);
+    }
+    .hero h1 {
+      max-width: 720px; margin: 0;
+      font: 700 clamp(3.1rem, 7vw, 5.8rem)/.99 "Space Grotesk", sans-serif;
+      letter-spacing: -.075em;
+    }
+    .hero-role { margin: 22px 0 12px; color: #c8d5e8; font-size: 1.08rem; font-weight: 600; }
+    .hero-copy { max-width: 570px; margin: 0; color: var(--muted); font-size: 1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      min-height: 48px; padding: 0 20px; border-radius: 12px;
+      border: 1px solid transparent; font-size: .85rem; font-weight: 700;
+      transition: transform .25s, background .25s, border-color .25s, box-shadow .25s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      color: #07101e; background: linear-gradient(110deg, #8bbaff, #69d1e2);
+      box-shadow: 0 10px 28px rgba(67,136,245,.2);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 34px rgba(67,136,245,.32); }
+    .btn-secondary { color: var(--text); border-color: var(--line); background: rgba(17,28,46,.55); }
+    .btn-secondary:hover { border-color: rgba(110,168,255,.5); background: rgba(67,136,245,.1); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 39px; color: #9eacc1; font-size: .78rem; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta i { color: var(--blue); width: 15px; }
+
+    .portrait-wrap { position: relative; width: min(100%, 390px); margin: 0 auto; }
+    .portrait-glow {
+      position: absolute; inset: 12% 3%; border-radius: 50%;
+      background: rgba(65,137,245,.2); filter: blur(65px); z-index: -1;
+    }
+    .portrait-frame {
+      position: relative; aspect-ratio: 4 / 5; padding: 12px;
+      border: 1px solid rgba(135,177,239,.25); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(110,168,255,.15), rgba(17,28,46,.6));
+      box-shadow: var(--shadow); transform: rotate(2deg);
+      overflow: hidden;
+    }
+    .floating-card {
+      position: absolute; display: flex; align-items: center; gap: 11px;
+      padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(13,21,36,.92); backdrop-filter: blur(14px);
+      box-shadow: 0 14px 35px rgba(0,0,0,.25);
+    }
+    .floating-card i { color: var(--cyan); width: 19px; }
+    .floating-card strong { display: block; font-size: .78rem; }
+    .floating-card small { display: block; color: var(--muted); font-size: .66rem; }
+    .float-one { left: -42px; bottom: 13%; }
+    .float-two { right: -38px; top: 13%; }
+
+    /* =========================
+       4. ABOUT
+    ========================== */
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
+    .about-note {
+      padding: 27px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(21,37,61,.8), rgba(12,20,34,.75));
+    }
+    .quote-mark { color: var(--blue); font: 700 3.5rem/.7 "Space Grotesk", sans-serif; }
+    .about-note blockquote { margin: 17px 0 20px; font: 600 1.18rem/1.55 "Space Grotesk", sans-serif; }
+    .about-note p { margin: 0; color: var(--muted); font-size: .78rem; }
+    .about-copy p { margin: 0 0 16px; color: var(--muted); }
+    .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 26px; }
+    .info-card {
+      padding: 16px; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(17,28,46,.48);
+    }
+    .info-card span { display: block; color: var(--muted); font-size: .7rem; }
+    .info-card strong { display: block; margin-top: 4px; font-size: .88rem; }
+
+    /* =========================
+       5. GALLERY
+    ========================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 42px;
+    }
+    .gallery-card {
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(17,28,46,.48);
+      transition: transform .28s, border-color .28s;
+    }
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(110,168,255,.42);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* =========================
+       6. EDUCATION TIMELINE
+    ========================== */
+    .education-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 70px; }
+    .timeline { position: relative; margin-top: 7px; padding-left: 28px; }
+    .timeline::before {
+      content: ""; position: absolute; top: 8px; bottom: 8px; left: 6px;
+      width: 1px; background: linear-gradient(var(--blue), rgba(110,168,255,.08));
+    }
+    .timeline-item { position: relative; padding: 0 0 35px 17px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute; top: 7px; left: -27px; width: 13px; height: 13px;
+      border: 3px solid var(--bg); border-radius: 50%; background: var(--blue);
+      box-shadow: 0 0 0 4px rgba(110,168,255,.14);
+    }
+    .timeline-date { color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .timeline-item h3 { margin: 6px 0 4px; font: 600 1.15rem "Space Grotesk", sans-serif; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: .87rem; }
+    .timeline-tag {
+      display: inline-flex; margin-top: 11px; padding: 5px 9px;
+      border: 1px solid var(--line); border-radius: 7px;
+      color: #a9bdd8; font-size: .68rem;
+    }
+
+    /* =========================
+       7. INTERESTS
+    ========================== */
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 42px; }
+    .interest-card, .skill-card {
+      border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(18,31,51,.78), rgba(12,20,34,.78));
+      transition: transform .28s, border-color .28s, background .28s;
+    }
+    .interest-card { min-height: 210px; padding: 24px; }
+    .interest-card:hover, .skill-card:hover {
+      transform: translateY(-6px); border-color: rgba(110,168,255,.42);
+      background: linear-gradient(145deg, rgba(24,43,70,.9), rgba(12,20,34,.88));
+    }
+    .icon-box {
+      display: grid; place-items: center; width: 46px; height: 46px;
+      border: 1px solid rgba(110,168,255,.22); border-radius: 13px;
+      color: var(--blue); background: rgba(67,136,245,.1);
+    }
+    .icon-box i { width: 21px; }
+    .interest-card h3 { margin: 20px 0 7px; font: 600 1.05rem "Space Grotesk", sans-serif; }
+    .interest-card p { margin: 0; color: var(--muted); font-size: .82rem; }
+
+    /* =========================
+       8. SKILLS
+    ========================== */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 40px; }
+    .skill-card { display: flex; align-items: center; gap: 14px; padding: 18px; }
+    .skill-card .icon-box { width: 40px; height: 40px; flex: 0 0 40px; }
+    .skill-card strong { display: block; font-size: .85rem; }
+    .skill-card small { color: var(--muted); font-size: .7rem; }
+
+    /* =========================
+       9. GOALS
+    ========================== */
+    .goals-panel {
+      position: relative; overflow: hidden; padding: 45px;
+      border: 1px solid rgba(110,168,255,.22); border-radius: 24px;
+      background: radial-gradient(ellipse at 90% 10%, rgba(67,136,245,.17), transparent 42%),
+                  linear-gradient(130deg, rgba(18,34,57,.92), rgba(10,17,29,.95));
+    }
+    .goals-panel::after {
+      content: "A"; position: absolute; right: 35px; bottom: -115px;
+      color: rgba(110,168,255,.045); font: 700 21rem/.8 "Space Grotesk", sans-serif;
+      pointer-events: none;
+    }
+    .goals-content { position: relative; z-index: 1; max-width: 760px; }
+    .goal-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px 25px; margin-top: 30px; }
+    .goal-item { display: flex; align-items: flex-start; gap: 11px; color: #d0dced; font-size: .87rem; }
+    .goal-item i { width: 18px; flex: 0 0 18px; margin-top: 3px; color: var(--cyan); }
+
+    /* =========================
+       10. CONTACT + FOOTER
+    ========================== */
+    .contact-panel {
+      display: grid; grid-template-columns: 1fr .8fr; gap: 45px; align-items: center;
+      padding: 38px; border: 1px solid var(--line); border-radius: 22px;
+      background: rgba(17,28,46,.58);
+    }
+    .contact-panel h2 { margin: 12px 0; font: 700 clamp(2rem, 4vw, 3rem)/1.1 "Space Grotesk", sans-serif; letter-spacing: -.05em; }
+    .contact-panel p { max-width: 500px; margin: 0; color: var(--muted); }
+    .social-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .social-link {
+      display: flex; align-items: center; gap: 10px; padding: 14px;
+      border: 1px solid var(--line); border-radius: 12px;
+      color: #d4dfef; background: rgba(8,13,24,.35);
+      font-size: .78rem; font-weight: 600; transition: .2s;
+    }
+    .social-link:hover { border-color: rgba(110,168,255,.45); color: var(--blue); transform: translateY(-2px); }
+    .social-link i { width: 17px; color: var(--blue); }
+    footer { padding: 27px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-inner p { margin: 0; color: #8191a9; font-size: .73rem; }
+    .footer-motto { color: #aab9ce !important; text-align: right; }
+
+    /* Back to top */
+    .back-top {
+      position: fixed; right: 24px; bottom: 24px; z-index: 50;
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border: 1px solid rgba(110,168,255,.35); border-radius: 13px;
+      color: var(--text); background: rgba(17,28,46,.9);
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: .25s; cursor: pointer; backdrop-filter: blur(10px);
+    }
+    .back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-top:hover { background: var(--blue-strong); }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* =========================
+       11. RESPONSIVE
+    ========================== */
+    @media (max-width: 900px) {
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: .76rem; }
+      .hero-grid { gap: 35px; }
+      .float-one { left: -15px; }
+      .float-two { right: -15px; }
+      .about-grid, .education-layout { gap: 35px; }
+      .cards-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 36px, var(--max-width)); }
+      .section { padding: 78px 0; }
+      .nav { min-height: 70px; }
+      .menu-toggle { display: grid; }
+      .nav-links {
+        position: absolute; top: 70px; left: 18px; right: 18px;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 10px; border: 1px solid var(--line); border-radius: 15px;
+        background: rgba(10,17,29,.97); box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px; border-radius: 8px; font-size: .86rem; }
+      .nav-links a:hover { background: rgba(67,136,245,.1); }
+      .nav-cta { text-align: center; margin-top: 5px; }
+      .hero { min-height: auto; padding: 125px 0 75px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 55px; }
+      .hero h1 { font-size: clamp(3.1rem, 14vw, 5rem); }
+      .portrait-wrap { width: min(76%, 330px); }
+      .float-one { left: -28px; }
+      .float-two { right: -28px; }
+      .about-grid, .education-layout, .contact-panel { grid-template-columns: 1fr; }
+      .about-grid { gap: 28px; }
+      .education-layout { gap: 28px; }
+      .contact-panel { padding: 27px; gap: 27px; }
+      .goal-list { grid-template-columns: 1fr; }
+      .goals-panel { padding: 30px 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-motto { text-align: left; }
+    }
+    @media (max-width: 460px) {
+      .cards-grid, .skills-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+      .hero-meta { gap: 12px; flex-direction: column; }
+      .social-links { grid-template-columns: 1fr 1fr; }
+      .social-link { padding: 12px 9px; font-size: .7rem; }
+      .float-one { left: -18px; }
+      .float-two { right: -18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================
+       NAVIGATION
+  ========================== -->
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Abyan Farma home">
+        <span class="brand-mark">AF.</span>
+        <span>Abyan Farma</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#education">Education</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact" class="nav-cta">Let's Connect <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================
+         HOME / HERO
+    ========================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="availability"><span class="availability-dot"></span> Always learning, always growing</div>
+          <h1>Hello, I'm <span class="gradient-text">Abyan Farma.</span></h1>
+          <p class="hero-role">Student <span class="accent">|</span> Future Industrial Engineer</p>
+          <p class="hero-copy">
+            A student driven by curiosity and a passion for technology, mathematics, science,
+            and the way ideas can become meaningful solutions for the real world.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#about">Explore My Portfolio <i data-lucide="arrow-up-right"></i></a>
+            <a class="btn btn-secondary" href="#contact">Contact Me <i data-lucide="send"></i></a>
+          </div>
+          <div class="hero-meta">
+            <span><i data-lucide="map-pin"></i> Balikpapan, Indonesia</span>
+            <span><i data-lucide="graduation-cap"></i> SMAIT Al Auliya 2</span>
+          </div>
+        </div>
+
+        <div class="portrait-wrap reveal">
+          <div class="portrait-glow"></div>
+          <div class="portrait-frame">
+            <img src="WhatsApp Image 2026-12-03 at 07.59.10.jpeg" alt="Abyan Farma" style="width:100%;height:100%;object-fit:cover;border-radius:19px;">
+          </div>
+          <div class="floating-card float-one">
+            <i data-lucide="target"></i>
+            <div><strong>Goal-Oriented</strong><small>Focused on the future</small></div>
+          </div>
+          <div class="floating-card float-two">
+            <i data-lucide="lightbulb"></i>
+            <div><strong>Curious Mind</strong><small>Driven by ideas</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         ABOUT ME
+    ========================== -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="section-kicker">A little about me</span>
+          <h2 class="section-heading">Learning today.<br><span class="gradient-text">Building tomorrow.</span></h2>
+          <div class="about-note">
+            <div class="quote-mark">“</div>
+            <blockquote>Everyone has their own goals, so never disturb someone else's journey.</blockquote>
+            <p>My personal motto</p>
+          </div>
+        </div>
+        <div class="about-copy reveal">
+          <p>
+            Hello! I'm Abyan Farma, a student from Balikpapan, East Kalimantan.
+            I believe that learning is a continuous journey and that every experience can
+            become an opportunity to grow.
+          </p>
+          <p>
+            I am interested in technology, industrial engineering, management, and innovation.
+            I enjoy exploring how systems work, understanding problems, and discovering
+            practical ways to improve them.
+          </p>
+          <p>
+            One of my future aspirations is to pursue Industrial Engineering at Institut
+            Teknologi Sepuluh Nopember (ITS), where I hope to deepen my knowledge and
+            develop skills that can create a positive impact.
+          </p>
+          <div class="info-grid">
+            <div class="info-card"><span>Nama</span><strong>Abyan Farma</strong></div>
+            <div class="info-card"><span>Tempat, Tgl Lahir</span><strong>Pontianak, 18 Oktober 2009</strong></div>
+            <div class="info-card"><span>Domisili</span><strong>Balikpapan, Indonesia</strong></div>
+            <div class="info-card"><span>WhatsApp</span><strong>0982194799306</strong></div>
+            <div class="info-card"><span>Instagram</span><strong>@4bynn._</strong></div>
+            <div class="info-card"><span>Fokus Utama</span><strong>Teknik Industri & Teknologi</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         GALLERY
+    ========================== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-kicker">Photos</span>
+          <h2 class="section-heading">Personal <span class="gradient-text">Gallery.</span></h2>
+          <p class="section-intro">A few moments and portraits.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-card reveal">
+            <img src="WhatsApp Image 2026-12-03 at 07.59.10.jpeg" alt="Abyan Farma 1">
+          </div>
+          <div class="gallery-card reveal">
+            <img src="WhatsApp Image 2026-12-03 at 07.59.11.jpeg" alt="Abyan Farma 2">
+          </div>
+          <div class="gallery-card reveal">
+            <img src="WhatsApp Image 2026-12-03 at 07.59.11 (1).jpeg" alt="Abyan Farma 3">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         EDUCATION
+    ========================== -->
+    <section class="section" id="education">
+      <div class="container education-layout">
+        <div class="reveal">
+          <span class="section-kicker">My journey</span>
+          <h2 class="section-heading">Education & <span class="gradient-text">Growth.</span></h2>
+          <p class="section-intro">Perjalanan pendidikan formal dari TK hingga SMA di Al Auliya 2.</p>
+        </div>
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">Sekolah Menengah Atas</div>
+            <h3>SMAIT Al Auliya 2</h3>
+            <p>Memperdalam sains, matematika, teknologi, dan persiapan menuju perguruan tinggi.</p>
+            <span class="timeline-tag">SMA</span>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">Sekolah Menengah Pertama</div>
+            <h3>SMP Al Auliya 2</h3>
+            <p>Mengembangkan pemikiran logis dan keterampilan kolaborasi.</p>
+            <span class="timeline-tag">SMP</span>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">Sekolah Dasar</div>
+            <h3>SD Al Auliya 2</h3>
+            <p>Membangun fondasi akademik dan karakter dasar yang kuat.</p>
+            <span class="timeline-tag">SD</span>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="timeline-date">Taman Kanak-Kanak</div>
+            <h3>TK Al Auliya 2</h3>
+            <p>Langkah awal pengenalan dunia belajar dan bersosialisasi.</p>
+            <span class="timeline-tag">TK</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         INTERESTS
+    ========================== -->
+    <section class="section" id="interests">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-kicker">What inspires me</span>
+          <h2 class="section-heading">Areas I'm <span class="gradient-text">passionate about.</span></h2>
+          <p class="section-intro">A collection of subjects that encourage me to ask questions, explore ideas, and keep improving.</p>
+        </div>
+        <div class="cards-grid">
+          <article class="interest-card reveal">
+            <div class="icon-box"><i data-lucide="factory"></i></div>
+            <h3>Industrial Engineering</h3>
+            <p>Understanding systems, efficiency, processes, and how people and technology work together.</p>
+          </article>
+          <article class="interest-card reveal">
+            <div class="icon-box"><i data-lucide="cpu"></i></div>
+            <h3>Technology & Innovation</h3>
+            <p>Exploring technology and creative ideas that can solve everyday challenges.</p>
+          </article>
+          <article class="interest-card reveal">
+            <div class="icon-box"><i data-lucide="atom"></i></div>
+            <h3>Mathematics & Science</h3>
+            <p>Enjoying logical thinking, scientific concepts, and learning how the world works.</p>
+          </article>
+          <article class="interest-card reveal">
+            <div class="icon-box"><i data-lucide="briefcase-business"></i></div>
+            <h3>Business & Management</h3>
+            <p>Learning about planning, decision-making, entrepreneurship, and organizational systems.</p>
+          </article>
+          <article class="interest-card reveal">
+            <div class="icon-box"><i data-lucide="trending-up"></i></div>
+            <h3>Personal Development</h3>
+            <p>Building discipline, responsibility, adaptability, and a mindset for lifelong learning.</p>
+          </article>
+          <article class="interest-card reveal">
+            <div class="icon-box"><i data-lucide="globe-2"></i></div>
+            <h3>Learning Beyond School</h3>
+            <p>Staying open to new perspectives, experiences, and opportunities to broaden my knowledge.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         SKILLS
+    ========================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-kicker">What I'm developing</span>
+          <h2 class="section-heading">Skills & <span class="gradient-text">capabilities.</span></h2>
+          <p class="section-intro">Skills I value and continue to practice through school, projects, and everyday experiences.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card reveal"><div class="icon-box"><i data-lucide="puzzle"></i></div><div><strong>Problem Solving</strong><small>Analytical approach</small></div></div>
+          <div class="skill-card reveal"><div class="icon-box"><i data-lucide="brain"></i></div><div><strong>Critical Thinking</strong><small>Evaluating ideas</small></div></div>
+          <div class="skill-card reveal"><div class="icon-box"><i data-lucide="users"></i></div><div><strong>Teamwork</strong><small>Collaborative learning</small></div></div>
+          <div class="skill-card reveal"><div class="icon-box"><i data-lucide="messages-square"></i></div><div><strong>Communication</strong><small>Sharing ideas clearly</small></div></div>
+          <div class="skill-card reveal"><div class="icon-box"><i data-lucide="code-2"></i></div><div><strong>HTML & CSS</strong><small>Web development basics</small></div></div>
+          <div class="skill-card reveal"><div class="icon-box"><i data-lucide="terminal"></i></div><div><strong>Basic Programming</strong><small>Learning through practice</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         GOALS
+    ========================== -->
+    <section class="section" id="goals">
+      <div class="container">
+        <div class="goals-panel reveal">
+          <div class="goals-content">
+            <span class="section-kicker">Looking ahead</span>
+            <h2 class="section-heading">The future I'm <span class="gradient-text">working toward.</span></h2>
+            <p class="section-intro">I know that meaningful progress takes consistency. These goals help me stay focused while remaining open to learning along the way.</p>
+            <div class="goal-list">
+              <div class="goal-item"><i data-lucide="check-circle-2"></i><span>Continue my education at Institut Teknologi Sepuluh Nopember (ITS).</span></div>
+              <div class="goal-item"><i data-lucide="check-circle-2"></i><span>Pursue a degree in Industrial Engineering.</span></div>
+              <div class="goal-item"><i data-lucide="check-circle-2"></i><span>Develop knowledge in technology, systems, and management.</span></div>
+              <div class="goal-item"><i data-lucide="check-circle-2"></i><span>Create useful innovations that bring positive value to society.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CONTACT
+    ========================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="section-kicker">Get in touch</span>
+            <h2>Let's create something <span class="gradient-text">meaningful.</span></h2>
+            <p>I'm open to connecting, exchanging ideas, and learning from new experiences. Feel free to reach out through WhatsApp, Instagram, or email.</p>
+          </div>
+          <div class="social-links">
+            <a class="social-link" href="https://wa.me/62982194799306" target="_blank" rel="noopener noreferrer"><i data-lucide="phone"></i> 0982194799306</a>
+            <a class="social-link" href="https://instagram.com/4bynn._" target="_blank" rel="noopener noreferrer"><i data-lucide="instagram"></i> @4bynn._</a>
+            <a class="social-link" href="mailto:email.abyan@example.com"><i data-lucide="mail"></i> Email</a>
+            <a class="social-link" href="https://github.com" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Abyan Farma. All rights reserved.</p>
+      <p class="footer-motto">Built with curiosity. Driven by purpose.</p>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.innerHTML = isOpen ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+        if (window.lucide) window.lucide.createIcons();
+      });
+    });
+
+    const header = document.getElementById("header");
+    const backTop = document.getElementById("backTop");
+
+    function handleScroll() {
+      header.classList.toggle("scrolled", window.scrollY > 25);
+      backTop.classList.toggle("visible", window.scrollY > 500);
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const revealElements = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(element => revealObserver.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    const sections = document.querySelectorAll("main section[id]");
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll(".nav-links a").forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+
+    sections.forEach(section => sectionObserver.observe(section));
+  </script>
+</body>
+</html>
